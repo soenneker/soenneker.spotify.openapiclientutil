@@ -19,9 +19,10 @@ public sealed class SpotifyOpenApiClientUtil : ISpotifyOpenApiClientUtil
 
     public SpotifyOpenApiClientUtil(ISpotifyOpenApiHttpClient httpClientUtil, IConfiguration _)
     {
-        _client = new AsyncSingleton<SpotifyOpenApiClient>(async token =>
+        _client = new AsyncSingleton<SpotifyOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (ISpotifyOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient)
             {
