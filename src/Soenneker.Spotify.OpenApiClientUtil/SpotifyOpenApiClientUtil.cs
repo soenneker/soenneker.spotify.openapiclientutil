@@ -15,6 +15,7 @@ namespace Soenneker.Spotify.OpenApiClientUtil;
 /// <inheritdoc cref="ISpotifyOpenApiClientUtil" />
 public sealed class SpotifyOpenApiClientUtil : ISpotifyOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<SpotifyOpenApiClient> _client;
 
     public SpotifyOpenApiClientUtil(ISpotifyOpenApiHttpClient httpClientUtil, IConfiguration _)
@@ -24,7 +25,7 @@ public sealed class SpotifyOpenApiClientUtil : ISpotifyOpenApiClientUtil
             var clientProvider = (ISpotifyOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient)
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient)
             {
                 BaseUrl = httpClient.BaseAddress!.ToString().TrimEnd('/')
             };
