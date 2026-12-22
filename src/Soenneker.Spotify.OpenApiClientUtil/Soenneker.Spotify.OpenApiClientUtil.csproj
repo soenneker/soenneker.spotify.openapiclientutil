@@ -46,7 +46,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Spotify.HttpClients" Version="11.0.229" />
+        <PackageReference Include="Soenneker.Spotify.HttpClients" Version="11.0.231" />
         <PackageReference Include="Soenneker.Spotify.OpenApiClient" Version="11.0.132" />
     </ItemGroup>
 </Project>
